@@ -30,22 +30,22 @@ function HttpWebHooksPlatform(log, config, homebridge) {
     dir : this.cacheDirectory
   });
 
-  this.sensors = config["sensors"] || [];
-  this.switches = config["switches"] || [];
-  this.pushButtons = config["pushbuttons"] || [];
-  this.doorbells = config["doorbells"] || [];
-  this.lights = config["lights"] || [];
-  this.thermostats = config["thermostats"] || [];
-  this.outlets = config["outlets"] || [];
-  this.security = config["security"] || [];
-  this.garageDoorOpeners = config["garagedooropeners"] || [];
-  this.statelessSwitches = config["statelessswitches"] || [];
-  this.windowCoverings = config["windowcoverings"] || [];
-  this.lockMechanisms = config["lockmechanisms"] || [];
-  this.fanv2s = config["fanv2s"] || [];
-  this.co2sensors = config["co2sensors"] || [];
-  this.valves = config["valves"] || [];
-
+  this.sensors = (config["sensors"] || []).filter(x => x && x.name);
+  this.switches = (config["switches"] || []).filter(x => x && x.name);
+  this.pushButtons = (config["pushbuttons"] || []).filter(x => x && x.name);
+  this.doorbells = (config["doorbells"] || []).filter(x => x && x.name);
+  this.lights = (config["lights"] || []).filter(x => x && x.name);
+  this.thermostats = (config["thermostats"] || []).filter(x => x && x.name);
+  this.outlets = (config["outlets"] || []).filter(x => x && x.name);
+  this.security = (config["security"] || []).filter(x => x && x.name);
+  this.garageDoorOpeners = (config["garagedooropeners"] || []).filter(x => x && x.name);
+  this.statelessSwitches = (config["statelessswitches"] || []).filter(x => x && x.name);
+  this.windowCoverings = (config["windowcoverings"] || []).filter(x => x && x.name);
+  this.lockMechanisms = (config["lockmechanisms"] || []).filter(x => x && x.name);
+  this.fanv2s = (config["fanv2s"] || []).filter(x => x && x.name);
+  this.co2sensors = (config["co2sensors"] || []).filter(x => x && x.name);
+  this.valves = (config["valves"] || []).filter(x => x && x.name);
+  
   this.server = new Server(Service, Characteristic, this, config);
 };
 
