@@ -130,6 +130,8 @@ To update the state of security, you can update two different values:
 * Current state (Stay=0 / Away=1 / Night=2 / Disarmed=3 / Triggered=4): `http://yourHomebridgeServerIp:webhook_port/?accessoryId=theAccessoryIdToUpdate&currentstate=NEWVALUE`
 * Target state (Stay=0 / Away=1 / Night=2 / Disarm=3): `http://yourHomebridgeServerIp:webhook_port/?accessoryId=theAccessoryIdToUpdate&targetstate=NEWVALUE`
 
+By default, the current state is immediately set to match the target state whenever it changes. If your downstream security system reports its current state independently (using the `currentstate` callback above), you can set "auto_set_current_state" to false so HomeKit can show an intermediate "Arming" state, and the current state won't be updated until the system has actually armed itself.
+
 # Garage Door Opener
 To update a garage door opener, you can update three different values:
 * Current door state (Open=0 / Closed=1 / Opening=2 / Closing=3 / Stopped=4): `http://yourHomebridgeServerIp:webhook_port/?accessoryId=theAccessoryIdToUpdate&currentdoorstate=NEWVALUE`
@@ -341,7 +343,8 @@ Example config.json:
                         "set_state_url": "http://localhost/security/mode/%d", // %d is replaced by the target state
                         "set_state_method": "GET", // (optional)
                         "set_state_body": "{ \"on\": true }", // (optional only for POST, PUT and PATCH; use "set_state_form" for x-www-form-urlencoded JSON)
-                        "set_state_headers": "{\"Authorization\": \"Bearer ABCDEFGH\", \"Content-Type\": \"application/json\"}" // (optional)
+                        "set_state_headers": "{\"Authorization\": \"Bearer ABCDEFGH\", \"Content-Type\": \"application/json\"}", // (optional)
+                        "auto_set_current_state": true // (optional)
                     }
                 ],
                 "garagedooropeners": [
